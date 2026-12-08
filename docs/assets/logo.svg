@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Content analytics logo">
+  <rect width="96" height="96" rx="20" fill="#141414"/>
+  <rect x="18" y="52" width="14" height="26" rx="3" fill="#338ced"/>
+  <rect x="41" y="38" width="14" height="40" rx="3" fill="#e76624"/>
+  <rect x="64" y="22" width="14" height="56" rx="3" fill="#00a888"/>
+  <path d="M16 44 L40 30 L56 34 L82 14" fill="none" stroke="#f2f2f2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="82" cy="14" r="4.5" fill="#f2f2f2"/>
+</svg>
