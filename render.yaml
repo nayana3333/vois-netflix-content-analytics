@@ -1,0 +1,19 @@
+# Render Blueprint - https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo. Nothing else to configure.
+services:
+  - type: web
+    name: netflix-content-analytics
+    runtime: python
+    # The Python version comes from .python-version (3.13).
+    plan: free # 512 MB RAM. Tested under a 512 MB memory cap with 3 concurrent visitors opening every page
+    #            (incl. Clustering and the SHAP-based Predict page): peak usage about 360 MB, no restarts.
+    #            If Render ever reports out-of-memory restarts, switch to `standard` (2 GB).
+    buildCommand: pip install -r requirements.txt && python -m netflix_analytics.train
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: MALLOC_ARENA_MAX # stops glibc reserving a memory arena per thread (lower memory overhead)
+        value: "2"
+      - key: STREAMLIT_CLIENT_SHOW_ERROR_DETAILS # users see the error type, never a stack trace
+        value: type
