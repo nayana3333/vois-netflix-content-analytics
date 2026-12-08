@@ -1,0 +1,12 @@
+-r requirements.txt
+
+# Tests and linting
+pytest==9.2.0
+ruff==0.17.6
+
+# Notebook (re-executed in CI) and its static figures
+matplotlib==3.11.1
+nbformat==5.11.1
+nbconvert==7.17.1
+ipykernel==7.3.0
+jupyter_client==8.9.1

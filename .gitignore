@@ -1,8 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
 .venv/
 venv/
-__pycache__/
-*.pyc
+.env
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
+
+# Generated model artifact: built by `python -m netflix_analytics.train` (and on Render at build time)
+artifacts/
+
+# OS / editors
 .DS_Store
 Thumbs.db
 .vscode/
